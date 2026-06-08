@@ -1021,37 +1021,39 @@ function setTab(id) {
   document.getElementById('tab-' + id).classList.add('active');
   event.currentTarget.classList.add('active');
 }
-<!-- START OF JAVASCRIPT TAB LOGIC -->
+<!-- START OF SMART JAVASCRIPT TAB LOGIC -->
 <script>
 function setTab(tabName) {
-    // 1. Hide all text content containers
-    const tabContents = document.querySelectorAll('.tab-content');
-    tabContents.forEach(content => {
-        content.style.display = 'none';
-    });
+    // 1. Find the content section you want to show
+    const targetSection = document.getElementById(tabName);
+    if (!targetSection) return;
 
-    // 2. Open the specific container for the clicked button
-    const activeContent = document.getElementById(tabName);
-    if (activeContent) {
-        activeContent.style.display = 'block';
+    // 2. Hide all content sections inside your .gdd container automatically
+    const allSections = targetSection.parentElement.children;
+    for (let section of allSections) {
+        // Do not hide the top logo hero image or the navigation buttons panel
+        if (!section.classList.contains('hero') && !section.querySelector('.nav-tabs') && section.id !== 'tabs') {
+            section.style.display = 'none';
+        }
     }
 
-    // 3. Clear out the 'active' highlight style from all navigation buttons
-    const allButtons = document.querySelectorAll('.tab-btn');
-    allButtons.forEach(btn => {
-        btn.classList.remove('active');
-    });
+    // 3. Make the selected section visible
+    targetSection.style.display = 'block';
 
-    // 4. Find the button you just pushed and highlight it
-    const clickedButton = Array.from(allButtons).find(btn => btn.getAttribute('onclick').includes(`'${tabName}'`));
-    if (clickedButton) {
-        clickedButton.classList.add('active');
-    }
+    // 4. Update button lights/highlights
+    const buttons = document.querySelectorAll('.tab-btn, button');
+    buttons.forEach(btn => {
+        if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(tabName)) {
+            btn.classList.add('active');
+        } else {
+            btn.classList.remove('active');
+        }
+    });
 }
 
-// Automatically reveal the 'overview' panel when the site first opens
+// Automatically load the overview tab when the page opens
 document.addEventListener('DOMContentLoaded', () => {
     setTab('overview');
 });
 </script>
-<!-- END OF JAVASCRIPT TAB LOGIC -->
+<!-- END OF SMART JAVASCRIPT TAB LOGIC -->
