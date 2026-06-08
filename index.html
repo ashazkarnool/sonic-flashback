@@ -1,0 +1,1023 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Russo+One&family=Exo+2:wght@400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sonic-blue: #0078d7;
+    --sonic-gold: #f5a623;
+    --sonic-red: #d0021b;
+    --sonic-teal: #1da882;
+    --sonic-purple: #7b4fcb;
+    --sonic-orange: #e8742a;
+    --sonic-dark: #0d0d1a;
+    --surface: #111827;
+    --surface2: #1a2238;
+    --surface3: #222d42;
+    --border: rgba(255,255,255,0.08);
+    --text: #f0f4ff;
+    --text-muted: #8899b5;
+    --font-title: 'Russo One', sans-serif;
+    --font-body: 'Exo 2', sans-serif;
+  }
+
+  body { background: transparent; color: var(--text); font-family: var(--font-body); }
+
+  .gdd {
+    background: var(--sonic-dark);
+    border-radius: 16px;
+    overflow: hidden;
+    padding-bottom: 2rem;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #001a3a 0%, #0d0a2e 40%, #001833 100%);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,120,215,0.18) 0%, transparent 70%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 20px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,166,35,0.12) 0%, transparent 70%);
+  }
+
+  .hero-title {
+    font-family: var(--font-title);
+    font-size: 2.6rem;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 0 0 40px rgba(0,120,215,0.6);
+    line-height: 1;
+  }
+
+  .hero-title span { color: var(--sonic-gold); }
+
+  .hero-sub {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .phase-badge {
+    display: inline-block;
+    background: rgba(0,120,215,0.2);
+    border: 1px solid rgba(0,120,215,0.4);
+    color: #60b8ff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 1rem;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 2px;
+    background: var(--surface);
+    padding: 0.75rem 1.5rem 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--sonic-gold); border-bottom-color: var(--sonic-gold); }
+
+  .tab-content { display: none; padding: 1.5rem 1.5rem 0; }
+  .tab-content.active { display: block; }
+
+  .section-title {
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    color: var(--text);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-title::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 1rem;
+    background: var(--sonic-gold);
+    border-radius: 2px;
+  }
+
+  .card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-title {
+    font-family: var(--font-title);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1rem; }
+
+  @media (max-width: 600px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+    .hero-title { font-size: 1.8rem; }
+  }
+
+  .char-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .char-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .char-sonic::before { background: var(--sonic-blue); }
+  .char-tails::before { background: var(--sonic-orange); }
+  .char-knuckles::before { background: var(--sonic-red); }
+  .char-amy::before { background: #e85aa0; }
+  .char-mighty::before { background: #2ecc71; }
+  .char-ray::before { background: var(--sonic-gold); }
+
+  .char-name {
+    font-family: var(--font-title);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .char-sonic .char-name { color: #60b8ff; }
+  .char-tails .char-name { color: #f5a623; }
+  .char-knuckles .char-name { color: #ff6b6b; }
+  .char-amy .char-name { color: #f080c0; }
+  .char-mighty .char-name { color: #5ae88e; }
+  .char-ray .char-name { color: #ffe082; }
+
+  .ability-pill {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin: 2px;
+    border: 1px solid;
+  }
+
+  .pill-blue { background: rgba(0,120,215,0.15); border-color: rgba(0,120,215,0.4); color: #80c8ff; }
+  .pill-orange { background: rgba(232,116,42,0.15); border-color: rgba(232,116,42,0.4); color: #ffb080; }
+  .pill-red { background: rgba(208,2,27,0.15); border-color: rgba(208,2,27,0.4); color: #ff8080; }
+  .pill-pink { background: rgba(232,90,160,0.15); border-color: rgba(232,90,160,0.4); color: #f8a0d0; }
+  .pill-green { background: rgba(46,204,113,0.15); border-color: rgba(46,204,113,0.4); color: #80e8a0; }
+  .pill-gold { background: rgba(245,166,35,0.15); border-color: rgba(245,166,35,0.4); color: #ffe082; }
+
+  .ability-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 0.5rem;
+  }
+
+  .zone-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.8rem;
+  }
+
+  .zone-row:last-child { border-bottom: none; }
+
+  .zone-num {
+    font-family: var(--font-title);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    min-width: 20px;
+  }
+
+  .zone-name { flex: 1; color: var(--text); }
+  .zone-acts { color: var(--text-muted); font-size: 0.72rem; }
+  .zone-death { color: #ff6060; font-weight: 600; }
+
+  .shield-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .shield-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    border: 2px solid;
+  }
+
+  .shield-blue .shield-icon { background: rgba(0,150,255,0.15); border-color: rgba(0,150,255,0.5); }
+  .shield-flame .shield-icon { background: rgba(255,100,0,0.15); border-color: rgba(255,100,0,0.5); }
+  .shield-bubble .shield-icon { background: rgba(0,200,220,0.15); border-color: rgba(0,200,220,0.5); }
+  .shield-lightning .shield-icon { background: rgba(255,220,0,0.15); border-color: rgba(255,220,0,0.5); }
+  .shield-earth .shield-icon { background: rgba(100,180,40,0.15); border-color: rgba(100,180,40,0.5); }
+  .shield-blizzard .shield-icon { background: rgba(150,220,255,0.15); border-color: rgba(150,220,255,0.5); }
+
+  .shield-info { flex: 1; }
+
+  .shield-name {
+    font-family: var(--font-title);
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .shield-blue .shield-name { color: #60b8ff; }
+  .shield-flame .shield-name { color: #ff9060; }
+  .shield-bubble .shield-name { color: #60eeff; }
+  .shield-lightning .shield-name { color: #ffe060; }
+  .shield-earth .shield-name { color: #90d050; }
+  .shield-blizzard .shield-name { color: #c0e8ff; }
+
+  .shield-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; }
+  .shield-ability { font-size: 0.72rem; color: #ffd080; margin-top: 0.3rem; font-style: italic; }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin-right: 4px;
+    margin-bottom: 2px;
+  }
+
+  .tag-unlock { background: rgba(123,79,203,0.2); color: #c0a0ff; border: 1px solid rgba(123,79,203,0.4); }
+  .tag-start { background: rgba(46,204,113,0.2); color: #80e8a0; border: 1px solid rgba(46,204,113,0.4); }
+  .tag-menu { background: rgba(29,168,130,0.2); color: #60d8b0; border: 1px solid rgba(29,168,130,0.4); }
+
+  .control-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.8rem;
+  }
+
+  .control-row:last-child { border-bottom: none; }
+
+  .key-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 28px;
+    padding: 0 8px;
+    background: var(--surface3);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+    border-radius: 5px;
+    font-family: var(--font-title);
+    font-size: 0.75rem;
+    color: var(--sonic-gold);
+    flex-shrink: 0;
+  }
+
+  .control-action { color: var(--text); flex: 1; }
+
+  .timeline-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .timeline-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-title);
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    border: 2px solid;
+  }
+
+  .t-phase1 { background: rgba(0,120,215,0.2); border-color: rgba(0,120,215,0.5); color: #80c0ff; }
+  .t-phase2 { background: rgba(232,116,42,0.2); border-color: rgba(232,116,42,0.5); color: #ffb080; }
+  .t-phase3 { background: rgba(46,204,113,0.2); border-color: rgba(46,204,113,0.5); color: #80e880; }
+  .t-phase4 { background: rgba(245,166,35,0.2); border-color: rgba(245,166,35,0.5); color: #ffe080; }
+  .t-phase5 { background: rgba(123,79,203,0.2); border-color: rgba(123,79,203,0.5); color: #c090ff; }
+  .t-phase6 { background: rgba(29,168,130,0.2); border-color: rgba(29,168,130,0.5); color: #60d8b0; }
+  .t-phase7 { background: rgba(208,2,27,0.2); border-color: rgba(208,2,27,0.5); color: #ff8080; }
+  .t-phase8 { background: rgba(232,90,160,0.2); border-color: rgba(232,90,160,0.5); color: #f8a0d0; }
+  .t-phase9 { background: rgba(255,220,50,0.2); border-color: rgba(255,220,50,0.5); color: #ffe060; }
+
+  .timeline-body { flex: 1; }
+  .timeline-phase { font-family: var(--font-title); font-size: 0.85rem; color: var(--text); margin-bottom: 0.25rem; }
+  .timeline-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; }
+
+  .stat-strip {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    text-align: center;
+    flex: 1;
+    min-width: 80px;
+  }
+
+  .stat-num {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    color: var(--sonic-gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 3px;
+  }
+
+  .emerald-grid {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0.5rem 0;
+  }
+
+  .emerald {
+    width: 28px;
+    height: 32px;
+    clip-path: polygon(50% 0%, 100% 30%, 100% 70%, 50% 100%, 0% 70%, 0% 30%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.55rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .e1 { background: linear-gradient(135deg, #1a88e0, #0044aa); }
+  .e2 { background: linear-gradient(135deg, #cc0020, #880010); }
+  .e3 { background: linear-gradient(135deg, #20cc40, #008820); }
+  .e4 { background: linear-gradient(135deg, #dd88ff, #9900cc); }
+  .e5 { background: linear-gradient(135deg, #ff8000, #cc4000); }
+  .e6 { background: linear-gradient(135deg, #bbbbbb, #666666); }
+  .e7 { background: linear-gradient(135deg, #ffffaa, #ccaa00); }
+
+  .info-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    padding: 0.4rem 0;
+    font-size: 0.78rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .info-row:last-child { border-bottom: none; }
+
+  .info-label { color: var(--text-muted); min-width: 120px; flex-shrink: 0; }
+  .info-val { color: var(--text); line-height: 1.4; }
+
+  .ending-card {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 1.25rem;
+    border-left: 4px solid;
+    margin-bottom: 1rem;
+  }
+
+  .ending-bad { border-left-color: var(--sonic-red); }
+  .ending-good { border-left-color: #2ecc71; }
+  .ending-true { border-left-color: var(--sonic-gold); }
+
+  .ending-title { font-family: var(--font-title); font-size: 1rem; margin-bottom: 0.5rem; }
+  .ending-bad .ending-title { color: #ff8080; }
+  .ending-good .ending-title { color: #80e880; }
+  .ending-true .ending-title { color: var(--sonic-gold); }
+  .ending-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+  .item-box-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.78rem;
+  }
+
+  .item-box-row:last-child { border-bottom: none; }
+
+  .item-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface3);
+  }
+
+  .item-name { font-weight: 600; color: var(--text); flex: 1; }
+  .item-desc { color: var(--text-muted); font-size: 0.72rem; }
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Sonic Flashback — Full Game Design Document</h2>
+
+
+
+<div class="gdd">
+  <div class="hero">
+    <div class="hero-title">SONIC <span>FLASHBACK</span></div>
+    <div class="hero-sub">Game Design Document &nbsp;•&nbsp; Unity PC</div>
+    <div class="phase-badge">9 Phases &nbsp;•&nbsp; 6 Characters &nbsp;•&nbsp; 48 Zones</div>
+  </div>
+
+  <div style="background: var(--surface); padding: 0;">
+    <div class="nav-tabs" id="tabs">
+      <button class="tab-btn active" onclick="setTab('overview')">Overview</button>
+      <button class="tab-btn" onclick="setTab('characters')">Characters</button>
+      <button class="tab-btn" onclick="setTab('zones')">Zones</button>
+      <button class="tab-btn" onclick="setTab('shields')">Shields</button>
+      <button class="tab-btn" onclick="setTab('items')">Items</button>
+      <button class="tab-btn" onclick="setTab('specials')">Special Stages</button>
+      <button class="tab-btn" onclick="setTab('endings')">Endings</button>
+      <button class="tab-btn" onclick="setTab('controls')">Controls</button>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="tab-content active" id="tab-overview">
+    <div class="stat-strip">
+      <div class="stat-box"><div class="stat-num">6</div><div class="stat-label">Characters</div></div>
+      <div class="stat-box"><div class="stat-num">48</div><div class="stat-label">Unique Zones</div></div>
+      <div class="stat-box"><div class="stat-num">7</div><div class="stat-label">Emeralds</div></div>
+      <div class="stat-box"><div class="stat-num">6</div><div class="stat-label">Shields</div></div>
+      <div class="stat-box"><div class="stat-num">9</div><div class="stat-label">Phases</div></div>
+    </div>
+
+    <div class="section-title">Development Phases</div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot t-phase1">1</div>
+      <div class="timeline-body">
+        <div class="timeline-phase">Main Menu</div>
+        <div class="timeline-desc">Title screen → main menu. Story Mode (save files), Time Attack (post-game unlock), Extras & Options (graphics, controls), Debug Free-Play (post-game unlock). Coin system for special stages.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot t-phase2">2</div>
+      <div class="timeline-body">
+        <div class="timeline-phase">Playable Characters & Abilities</div>
+        <div class="timeline-desc">6 characters with unique movesets. Spin Dash is universal. 50-ring threshold unlocks C-button specials for Sonic, Tails. Amy, Knuckles, Mighty, Ray have unconditional C-abilities.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot t-phase3">3</div>
+      <div class="timeline-body">
+        <div class="timeline-phase">Level Design — Zones</div>
+        <div class="timeline-desc">8 zones per character (7 unique + Death Egg shared). 2 acts per zone. Every act ends in a boss battle. Death Egg Act 1 transitions directly into Act 2. Classic signpost ends Act 1; Flicky capsule ends Act 2. Classic momentum physics engine.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot t-phase4">4</div>
+      <div class="timeline-body">
+        <div class="timeline-phase">Shields</div>
+        <div class="timeline-desc">Blue (standard) + 5 elemental: Flame, Bubble, Lightning, Earth, Blizzard. Each grants immunity and unique active ability. Sonic & Mighty both use elemental active abilities.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot t-phase5">5</div>
+      <div class="timeline-body">
+        <div class="timeline-phase">Item Boxes</div>
+        <div class="timeline-desc">Monitors broken by Spin/Jump. Types: Super Ring (15 rings), Invincibility (15s), Power Sneakers (10s), 1-Up, Eggman Trap, 6 shield types.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot t-phase6">6</div>
+      <div class="timeline-body">
+        <div class="timeline-phase">Special Stages & Giant Rings</div>
+        <div class="timeline-desc">Pac-Man maze: collect all rings to open gate and grab emerald before Hard Boiled Heavies catch you. 2 giant rings per act (4 per zone). First zone for each character has 2 visible rings mid-level. Coins used to retry.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot t-phase7">7</div>
+      <div class="timeline-body">
+        <div class="timeline-phase">Super Transformation</div>
+        <div class="timeline-desc">All 7 Chaos Emeralds + 50 rings → Super Form (A+B). All 7 Super Emeralds + 100 rings → Hyper Form (A+B). Press A+C to revert. In Hyper access mode, Super rings don't deplete, allowing build-up to 100 for Hyper upgrade.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot t-phase8">8</div>
+      <div class="timeline-body">
+        <div class="timeline-phase">Endings</div>
+        <div class="timeline-desc">Bad ending: &lt;7 emeralds — Eggman tosses player back to Earth. Good ending: 7 emeralds — player teleports to Hidden Palace Zone.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot t-phase9">9</div>
+      <div class="timeline-body">
+        <div class="timeline-phase">Hidden Palace + True Final Boss</div>
+        <div class="timeline-desc">7 sections to collect Super Emeralds. Emerald 7 guarded by mini-boss. Each collection teleports to Master Emerald with 50 rings. After all 7 → Hyper Form → True Final Boss. Hyper unlocked permanently on same save after good ending.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHARACTERS -->
+  <div class="tab-content" id="tab-characters">
+    <div class="section-title">Playable Characters</div>
+    <div class="grid-2">
+
+      <div class="char-card char-sonic">
+        <div class="char-name">Sonic</div>
+        <div>
+          <span class="ability-pill pill-blue">Spin Dash</span>
+          <span class="ability-pill pill-blue">Drop Dash</span>
+          <span class="ability-pill pill-blue">Peel Out</span>
+          <span class="ability-pill pill-blue">Speed Boost (50♦)</span>
+        </div>
+        <div class="ability-text">50 rings → press C for speed boost. Can use all elemental shield abilities.</div>
+      </div>
+
+      <div class="char-card char-tails">
+        <div class="char-name">Tails</div>
+        <div>
+          <span class="ability-pill pill-orange">Spin Dash</span>
+          <span class="ability-pill pill-orange">Hold A = Fly</span>
+          <span class="ability-pill pill-orange">Release = Ball</span>
+          <span class="ability-pill pill-orange">Ring Route (50♦)</span>
+        </div>
+        <div class="ability-text">50 rings → press C to highlight the nearest giant ring in yellow.</div>
+      </div>
+
+      <div class="char-card char-knuckles">
+        <div class="char-name">Knuckles</div>
+        <div>
+          <span class="ability-pill pill-red">Spin Dash</span>
+          <span class="ability-pill pill-red">Hold A = Glide</span>
+          <span class="ability-pill pill-red">Wall Climb</span>
+          <span class="ability-pill pill-red">Instant Shield</span>
+        </div>
+        <div class="ability-text">C = instant shield (no 50 ring req). No jump penalty. Equal jump height to others.</div>
+      </div>
+
+      <div class="char-card char-amy">
+        <div class="char-name">Amy</div>
+        <div>
+          <span class="ability-pill pill-pink">Spin Dash</span>
+          <span class="ability-pill pill-pink">Double Jump</span>
+          <span class="ability-pill pill-pink">Hammer Spin</span>
+          <span class="ability-pill pill-pink">Hammer Swing (C)</span>
+        </div>
+        <div class="ability-text">Mid-air: second A = hammer spin. In air: C = outward hammer swing — damages badniks & destroys projectiles. No 50 ring req.</div>
+      </div>
+
+      <div class="char-card char-mighty">
+        <div class="char-name">Mighty</div>
+        <div>
+          <span class="ability-pill pill-green">Spin Dash</span>
+          <span class="ability-pill pill-green">Aerial Slam (A+A)</span>
+          <span class="ability-pill pill-green">Wall Latch + Jump</span>
+          <span class="ability-pill pill-green">Shield Ability (C mid-air)</span>
+        </div>
+        <div class="ability-text">Aerial slam breaks blocks & uncovers hidden monitors. Spike/projectile immunity while curled. Wall latch for shaft climbing. Uses elemental shield active via C mid-air.</div>
+      </div>
+
+      <div class="char-card char-ray">
+        <div class="char-name">Ray</div>
+        <div>
+          <span class="ability-pill pill-gold">Spin Dash</span>
+          <span class="ability-pill pill-gold">Hold A = Glide</span>
+          <span class="ability-pill pill-gold">Up/Down steer</span>
+          <span class="ability-pill pill-gold">Release = Ball</span>
+        </div>
+        <div class="ability-text">Glide: hold A mid-air. Up = ascend, Down = dive, Left/Right = steer. Release A cancels glide. Instantly curls to ball form — can attack/roll through enemies.</div>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <div class="card-title">Universal Ability — Spin Dash</div>
+      <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.6;">All 6 characters can perform the Spin Dash. The game uses no lives system — instead, the Sonic Origins coin system is used. Coins allow replaying special stages.</div>
+    </div>
+  </div>
+
+  <!-- ZONES -->
+  <div class="tab-content" id="tab-zones">
+    <div class="section-title">Zone Maps</div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title" style="color:#60b8ff;">🔵 Sonic</div>
+        <div class="zone-row"><div class="zone-num">1</div><div class="zone-name">Green Hill</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">2</div><div class="zone-name">Studio Polis</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">3</div><div class="zone-name">Hydro City</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">4</div><div class="zone-name">Starlight</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">5</div><div class="zone-name">Chemical Plant</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">6</div><div class="zone-name">Labyrinth</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">7</div><div class="zone-name">Scrap Brain</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">8</div><div class="zone-name zone-death">Death Egg</div><div class="zone-acts">Acts 1+2</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color:#f5a623;">🟠 Tails</div>
+        <div class="zone-row"><div class="zone-num">1</div><div class="zone-name">Marble Zone</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">2</div><div class="zone-name">Aquatic Ruins</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">3</div><div class="zone-name">Spring Yard</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">4</div><div class="zone-name">Casino Night</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">5</div><div class="zone-name">Flying Battery</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">6</div><div class="zone-name">Ice Cap</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">7</div><div class="zone-name">Launch Base</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">8</div><div class="zone-name zone-death">Death Egg</div><div class="zone-acts">Acts 1+2</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color:#ff6b6b;">🔴 Knuckles</div>
+        <div class="zone-row"><div class="zone-num">1</div><div class="zone-name">Angel Island</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">2</div><div class="zone-name">Mystic Cave</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">3</div><div class="zone-name">Lava Reef</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">4</div><div class="zone-name">Sando Polis</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">5</div><div class="zone-name">Mushroom Hill</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">6</div><div class="zone-name">Oil Ocean</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">7</div><div class="zone-name">Sky Sanctuary</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">8</div><div class="zone-name zone-death">Death Egg</div><div class="zone-acts">Acts 1+2</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color:#f080c0;">💗 Amy</div>
+        <div class="zone-row"><div class="zone-num">1</div><div class="zone-name">Palm Tree Panic</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">2</div><div class="zone-name">Collision Chaos</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">3</div><div class="zone-name">Stardust Speedway</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">4</div><div class="zone-name">Dust Hill</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">5</div><div class="zone-name">Rock World</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">6</div><div class="zone-name">Quartz Quadrant</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">7</div><div class="zone-name">Dubious Depths</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">8</div><div class="zone-name zone-death">Death Egg</div><div class="zone-acts">Acts 1+2</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color:#5ae88e;">🟢 Mighty</div>
+        <div class="zone-row"><div class="zone-num">1</div><div class="zone-name">Wood</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">2</div><div class="zone-name">Wing Fortress</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">3</div><div class="zone-name">Marble Garden</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">4</div><div class="zone-name">Carnival Night</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">5</div><div class="zone-name">Cyber City</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">6</div><div class="zone-name">Metropolis</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">7</div><div class="zone-name">Titanic Monarch</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">8</div><div class="zone-name zone-death">Death Egg</div><div class="zone-acts">Acts 1+2</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color:#ffe082;">⭐ Ray</div>
+        <div class="zone-row"><div class="zone-num">1</div><div class="zone-name">Hill Top</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">2</div><div class="zone-name">Mirage Saloon</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">3</div><div class="zone-name">Tidal Tempest</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">4</div><div class="zone-name">Wacky Work Bench</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">5</div><div class="zone-name">Sky Chase</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">6</div><div class="zone-name">Press Garden</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">7</div><div class="zone-name">Metallic Madness</div><div class="zone-acts">Acts 1+2</div></div>
+        <div class="zone-row"><div class="zone-num">8</div><div class="zone-name zone-death">Death Egg</div><div class="zone-acts">Acts 1+2</div></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:0.5rem;">
+      <div class="card-title">Act Structure Rules</div>
+      <div class="info-row"><div class="info-label">Act 1 end</div><div class="info-val">Classic signpost</div></div>
+      <div class="info-row"><div class="info-label">Act 2 end</div><div class="info-val">Flicky capsule release + boss</div></div>
+      <div class="info-row"><div class="info-label">Every act</div><div class="info-val">Boss battle at the end</div></div>
+      <div class="info-row"><div class="info-label">Death Egg exception</div><div class="info-val">Act 1 transitions directly into Act 2 (no signpost pause)</div></div>
+      <div class="info-row"><div class="info-label">Music</div><div class="info-val">Remixed background music per zone (all zones)</div></div>
+    </div>
+  </div>
+
+  <!-- SHIELDS -->
+  <div class="tab-content" id="tab-shields">
+    <div class="section-title">Shield System</div>
+
+    <div class="shield-card shield-blue">
+      <div class="shield-icon">🛡️</div>
+      <div class="shield-info">
+        <div class="shield-name">Blue Shield (Standard)</div>
+        <div class="shield-desc">Absorbs exactly one hit. Retains all rings on break. Survives underwater (no drowning protection). No extra mobility. No active ability.</div>
+      </div>
+    </div>
+
+    <div class="shield-card shield-flame">
+      <div class="shield-icon">🔥</div>
+      <div class="shield-info">
+        <div class="shield-name">Flame Shield — Inferno Core</div>
+        <div class="shield-desc">Immunity to lava, hot floor spikes, fiery projectiles. Tails/Knuckles: attacks gain fire property; melts ice, ignites explosive crates.</div>
+        <div class="shield-ability">Sonic & Mighty active (C/A mid-air): Meteor Crash — diagonal downward dive, shockwave on landing shatters nearby enemies and blocks.</div>
+      </div>
+    </div>
+
+    <div class="shield-card shield-bubble">
+      <div class="shield-icon">🫧</div>
+      <div class="shield-info">
+        <div class="shield-name">Bubble Shield — Abyssal Geode</div>
+        <div class="shield-desc">Infinite underwater breath; immunity to currents & whirlpools. Tails: flies underwater like a propeller. Knuckles: glides smoothly without sinking.</div>
+        <div class="shield-ability">Sonic & Mighty active: Hydro Jet — fires water stream backward for rocket propulsion on land or speed dash underwater.</div>
+      </div>
+    </div>
+
+    <div class="shield-card shield-lightning">
+      <div class="shield-icon">⚡</div>
+      <div class="shield-info">
+        <div class="shield-name">Lightning Shield — Voltaic Surge</div>
+        <div class="shield-desc">Immunity to electrical floors, shock hazards, laser beams. Tails/Knuckles: top-speed static aura auto-powers unlit machinery and switches.</div>
+        <div class="shield-ability">Sonic & Mighty active: Chain Lightning — spark zips character to nearest enemy or magnetic rail.</div>
+      </div>
+    </div>
+
+    <div class="shield-card shield-earth">
+      <div class="shield-icon">🪨</div>
+      <div class="shield-info">
+        <div class="shield-name">Earth Shield — Tremor Core</div>
+        <div class="shield-desc">Immunity to crushing hazards (moving walls/blocks pushed aside) and quicksand. Knuckles: climbs walls 2× speed, smashes stone without losing momentum. Tails: debris damages enemies below.</div>
+        <div class="shield-ability">Sonic & Mighty active: Burrow Dash — dive into loose soil/sand/snow, travel underground for 3 seconds bypassing surface spikes.</div>
+      </div>
+    </div>
+
+    <div class="shield-card shield-blizzard">
+      <div class="shield-icon">❄️</div>
+      <div class="shield-info">
+        <div class="shield-name">Blizzard Shield — Frost Core</div>
+        <div class="shield-desc">Immunity to slippery ice, freezing winds, instant-freeze traps. Tails/Knuckles: running over water freezes it into a temp ice path. Hit by fire → reverts to Blue Shield (doesn't break).</div>
+        <div class="shield-ability">Sonic & Mighty active: Flash Freeze — cold snap freezes nearby enemies solid, turning them into temporary bounce platforms.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:0.25rem;">
+      <div class="card-title">Shield Active Ability — Who Can Use It?</div>
+      <div class="info-row"><div class="info-label">Full elemental actives</div><div class="info-val">Sonic (A mid-air) and Mighty (C mid-air)</div></div>
+      <div class="info-row"><div class="info-label">Passive bonuses only</div><div class="info-val">Tails, Knuckles, Amy, Ray</div></div>
+      <div class="info-row"><div class="info-label">Flame/Lightning in water</div><div class="info-val">Instantly destroyed on contact with water</div></div>
+      <div class="info-row"><div class="info-label">Blue & Bubble in water</div><div class="info-val">Persist underwater safely</div></div>
+    </div>
+  </div>
+
+  <!-- ITEMS -->
+  <div class="tab-content" id="tab-items">
+    <div class="section-title">Item Boxes</div>
+    <div class="card">
+      <div class="card-title">Break by: Spin Attack, Jump (no homing attack for Sonic)</div>
+      <div class="item-box-row">
+        <div class="item-icon">💍</div>
+        <div>
+          <div class="item-name">Super Ring</div>
+          <div class="item-desc">Instantly grants 15 rings</div>
+        </div>
+      </div>
+      <div class="item-box-row">
+        <div class="item-icon">⭐</div>
+        <div>
+          <div class="item-name">Invincibility</div>
+          <div class="item-desc">Surrounds player with sparks — immune to enemy damage for 15 seconds</div>
+        </div>
+      </div>
+      <div class="item-box-row">
+        <div class="item-icon">👟</div>
+        <div>
+          <div class="item-name">Power Sneakers</div>
+          <div class="item-desc">Increases run speed & BGM tempo for 10 seconds</div>
+        </div>
+      </div>
+      <div class="item-box-row">
+        <div class="item-icon">❤️</div>
+        <div>
+          <div class="item-name">1-Up</div>
+          <div class="item-desc">Shows current character's face — awards an extra life</div>
+        </div>
+      </div>
+      <div class="item-box-row">
+        <div class="item-icon">💣</div>
+        <div>
+          <div class="item-name">Eggman Mark (Trap)</div>
+          <div class="item-desc">Harms player or resets ring count</div>
+        </div>
+      </div>
+      <div class="item-box-row">
+        <div class="item-icon">🛡️</div>
+        <div>
+          <div class="item-name">Shield Boxes (×6)</div>
+          <div class="item-desc">Blue, Flame, Bubble, Lightning, Earth, Blizzard — applies corresponding shield</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPECIAL STAGES -->
+  <div class="tab-content" id="tab-specials">
+    <div class="section-title">Special Stages</div>
+
+    <div class="card">
+      <div class="card-title">Special Stage Format</div>
+      <div class="info-row"><div class="info-label">Layout</div><div class="info-val">Pac-Man-style maze</div></div>
+      <div class="info-row"><div class="info-label">Objective</div><div class="info-val">Collect ALL rings in maze → gate opens → grab Chaos Emerald</div></div>
+      <div class="info-row"><div class="info-label">Hazard</div><div class="info-val">2 Hard Boiled Heavies chase the player</div></div>
+      <div class="info-row"><div class="info-label">Failure</div><div class="info-val">Caught before grabbing emerald → teleport back to zone, no emerald</div></div>
+      <div class="info-row"><div class="info-label">Retry</div><div class="info-val">Spend a coin to retry the special stage</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Giant Ring Placement</div>
+      <div class="info-row"><div class="info-label">Per act</div><div class="info-val">2 giant rings hidden in each act</div></div>
+      <div class="info-row"><div class="info-label">Per zone</div><div class="info-val">4 giant rings total</div></div>
+      <div class="info-row"><div class="info-label">Zone 1 exception</div><div class="info-val">Both rings visible mid-level (not hidden) — easier entry point for new players</div></div>
+      <div class="info-row"><div class="info-label">Tails assist</div><div class="info-val">With 50 rings + C, nearest giant ring glows yellow on screen</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Chaos Emeralds</div>
+      <div class="emerald-grid">
+        <div class="emerald e1">1</div>
+        <div class="emerald e2">2</div>
+        <div class="emerald e3">3</div>
+        <div class="emerald e4">4</div>
+        <div class="emerald e5">5</div>
+        <div class="emerald e6">6</div>
+        <div class="emerald e7">7</div>
+      </div>
+      <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.5rem;">All 7 needed for Super Form (Phase 7). All 7 Super Emeralds (from Hidden Palace) needed for Hyper Form (Phase 9).</div>
+    </div>
+  </div>
+
+  <!-- ENDINGS -->
+  <div class="tab-content" id="tab-endings">
+    <div class="section-title">Endings & Post-Game</div>
+
+    <div class="ending-card ending-bad">
+      <div class="ending-title">☠️ Bad Ending</div>
+      <div class="ending-desc">Beat Death Egg boss with fewer than 7 Chaos Emeralds. Cutscene: Eggman grabs the player and hurls them back to Earth. No Hidden Palace access.</div>
+    </div>
+
+    <div class="ending-card ending-good">
+      <div class="ending-title">✅ Good Ending</div>
+      <div class="ending-desc">Beat Death Egg boss with all 7 Chaos Emeralds. Cutscene: player teleports to Hidden Palace Zone. Begins Phase 9 — Super Emerald collection journey.</div>
+    </div>
+
+    <div class="ending-card ending-true">
+      <div class="ending-title">👑 True Ending — Hyper Finale</div>
+      <div class="ending-desc">Collect all 7 Super Emeralds in Hidden Palace. Transform into Hyper Form (100 rings). Face the True Final Boss. Beat it for the real credits. Hyper Form is permanently unlocked on this save file going forward.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Hidden Palace Zone — Structure</div>
+      <div class="info-row"><div class="info-label">Layout ref</div><div class="info-val">Similar to Titanic Monarch Act 2 — branching sections</div></div>
+      <div class="info-row"><div class="info-label">Sections</div><div class="info-val">7 total; any order except section 7 (locked until first 6 cleared)</div></div>
+      <div class="info-row"><div class="info-label">Section 7</div><div class="info-val">Mini-boss battle before final Super Emerald</div></div>
+      <div class="info-row"><div class="info-label">After each emerald</div><div class="info-val">Teleport to Master Emerald with 50 rings replenished; in Super Form</div></div>
+      <div class="info-row"><div class="info-label">After all 7</div><div class="info-val">Transform into Hyper Form → teleport to True Final Boss with 100 depleting rings</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Super / Hyper Ring Mechanic</div>
+      <div class="info-row"><div class="info-label">Trigger</div><div class="info-val">A + B with required rings and emeralds</div></div>
+      <div class="info-row"><div class="info-label">Super Form</div><div class="info-val">50 rings + all 7 Chaos Emeralds; rings deplete while active</div></div>
+      <div class="info-row"><div class="info-label">Hyper access</div><div class="info-val">Super rings DON'T deplete → accumulate to 100 for upgrade</div></div>
+      <div class="info-row"><div class="info-label">Hyper Form</div><div class="info-val">100 rings + all 7 Super Emeralds; rings deplete while active</div></div>
+      <div class="info-row"><div class="info-label">Revert</div><div class="info-val">A + C at any time</div></div>
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="tab-content" id="tab-controls">
+    <div class="section-title">Default Controls</div>
+    <div class="card">
+      <div class="card-title">Keyboard Layout</div>
+      <div class="control-row">
+        <div class="key-badge">A</div>
+        <div class="control-action">Jump / Select (menu)</div>
+      </div>
+      <div class="control-row">
+        <div class="key-badge">B</div>
+        <div class="control-action">Super Transform / Back (menu)</div>
+      </div>
+      <div class="control-row">
+        <div class="key-badge">C</div>
+        <div class="control-action">Special Ability</div>
+      </div>
+      <div class="control-row">
+        <div class="key-badge">↵</div>
+        <div class="control-action">Start / Pause</div>
+      </div>
+      <div class="control-row">
+        <div class="key-badge">←→</div>
+        <div class="control-action">Move Left / Right</div>
+      </div>
+      <div class="control-row">
+        <div class="key-badge">↑↓</div>
+        <div class="control-action">Look Up / Crouch (or steer while gliding as Ray)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Controls are remappable</div>
+      <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.6;">Control editing is available in the Extras & Options menu. Graphics settings also accessible there. Debug Mode Free-Play and Time Attack unlocked after completing Story Mode.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Super / Hyper Transform Inputs</div>
+      <div class="control-row">
+        <div class="key-badge">A+B</div>
+        <div class="control-action">Transform to Super (50 rings) or Hyper (100 rings)</div>
+      </div>
+      <div class="control-row">
+        <div class="key-badge">A+C</div>
+        <div class="control-action">Revert to normal form</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function setTab(id) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
